@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext'; // Import our custom auth hook
+import { useAuth } from '../hooks/userAuth'; // Import our custom auth hook
 import apiClient from '../services/api';
+import { AxiosError } from "axios";
 
 
 const LoginPage = () => {
@@ -31,13 +32,15 @@ const LoginPage = () => {
       // Redirect the user to the homepage
       navigate('/');
 
-    } catch (err: any) {
-      console.error(err);
-      if (err.response && err.response.data.message) {
-        setError(err.response.data.message);
-      } else {
-        setError('Login failed. Please check your credentials.');
-      }
+    } catch (err) {
+    const error = err as AxiosError<{ message: string }>;
+    console.error(error);
+
+    if (error.response?.data?.message) {
+        setError(error.response.data.message);
+    } else {
+        setError("Login failed. Please check your credentials.");
+    }
     }
   };
 

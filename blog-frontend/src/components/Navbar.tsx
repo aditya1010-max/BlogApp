@@ -14,6 +14,9 @@ const Navbar = () => {
     <nav style={{ display: 'flex', justifyContent: 'space-between', padding: '1rem', background: '#eee' }}>
       <div>
         <Link to="/" style={{ marginRight: '1rem' }}>Home</Link>
+        {user && ( // Show "Create Post" link only if logged in
+          <Link to="/create-post">Create Post</Link>
+        )}
       </div>
       <div>
         {user ? (
